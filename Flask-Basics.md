@@ -7,17 +7,19 @@ Prerequisites:
 
 Create a new application.py file with following code: 
 
-`#/usr/bin/python`
-`from flask import Flask`
+```
+#/usr/bin/python
+from flask import Flask
 
-`app = Flask(__name__)`
+app = Flask(__name__)
 
-`@app.route("/")`
-`def index():`
-    `return "Hello"`
+@app.route("/")
+def index():
+    return "Hello"
 
-`if __name__ == '__main__':`
-    `app.run()`
+if __name__ == '__main__':
+    app.run()
+```
 
 Execute the above app by running the script.
 
