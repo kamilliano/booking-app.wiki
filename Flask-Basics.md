@@ -49,3 +49,84 @@ main = Blueprint('main', __name__)
 
 from . import views
 ```
+In main view.py file copy the following:
+
+```
+from . import main
+
+@main.route("/")
+def index():
+    return "Hello"
+``` 
+This is the same route mapping as in (1). Note main is the decorator.
+
+Now we are adding config.py with app-runtime configurations:
+```
+import os
+
+basedir = os.path.abspath(os.path.dirname(__file__))
+
+
+class Config:
+    SECRET_KEY = "\x94'#\xe8\xdc\xd1I\x8f\x0b+\x053\xd2=Ef\xf4d\xbd&\xcb\xf11\xac"
+    DEBUG = False
+
+class DevConfig(Config):
+    DEBUG = True
+    #MYSQL_DATABASE_URI = 'mysql+mysqldb:///' + os.path.join(basedir, 'bookings-dev.db')
+    
+
+class TestConfig(Config):
+    TESTING = True
+    #MYSQL_DATABASE_URI = 'mysql+mysqldb:///' + os.path.join(basedir, 'bookings-test.db')
+    WTF_CSRF_ENABLED = False #unit testing forms
+
+class ProdConfig(Config):
+    DEBUG = False
+    #MYSQL_DATABASE_URI = 'mysql+mysqldb:///' + os.path.join(basedir, 'bookings-prod.db')
+
+#map keys to config object
+config_by_name = dict(
+    dev = DevConfig,
+    test = TestConfig,
+    prod = ProdConfig
+)
+```
+
+In the bookings __init__.py file add the following:
+```
+from flask import Flask
+
+from .config import config_by_name
+
+def create_app(config_name):
+    #setup and configuration
+    app = Flask(__name__)
+    app.config.from_object(config_by_name[config_name])
+
+    from Bookings.main import main as main_blueprint
+    app.register_blueprint(main_blueprint, url_prefix='/')
+
+    return app 
+```
+
+This script defines the create_app function that binds configurations and blueprints to app.
+
+Finally modify the application.py with following code:
+```
+#/usr/bin/python
+
+from Bookings import create_app
+import os
+
+app = create_app(os.getenv('BOOKINGS_ENV') or 'dev')
+
+if __name__ == '__main__':
+    app.run()
+```  
+The script fetches create_app function from bookings module and then passes environment variable or defaults to 'dev'.
+Note: at this stage no db model is being created - we will come back to it. 
+
+When you run your application.py you should see 'hello' string upon HTTP GET request.
+
+Simples.
