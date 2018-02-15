@@ -137,3 +137,7 @@ When you run your application.py you should see 'hello' string upon HTTP GET req
 TODO
 
 ## 4. Adding pages and more routes
+
+TODO
+
+## 5. Connecting MS-SQL 
