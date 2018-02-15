@@ -1,5 +1,4 @@
-## 1. Flask basics
-
+## 1. Flask basics - creating/running app
 Environment I work on: Python 3.6.2
 
 Prerequisites:
@@ -21,9 +20,11 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Execute the above app by running the script.
+Execute the above app by running the script, by running 
 
-When you navigate to http://127.0.0.1:5000 your HTTP request should return you string value from index function.
+`application.py`
+
+When you navigate to http://127.0.0.1:5000 in your browser, your request should return you string value from index function.
 
 The app decorator maps the GET route to your function.
 
@@ -42,7 +43,7 @@ booking-app
         │   views.py
 
 ```
-The main module will contain all the routes to the pages that will require authorisation. In the main __init__.py file insert the below code. Blueprint is kind of application extension that can be registered at configuration. When project grows it nice to have more granularity.
+The main module will contain all the routes to the pages that will require authorisation. In the main __init__.py file inserts the below code. Blueprint is kind of application extension that can be registered at configuration. When the project grows it nice to have more granularity.
 
 ```
 from flask import Blueprint
@@ -95,7 +96,7 @@ config_by_name = dict(
 )
 ```
 
-In the bookings __init__.py file add the following:
+In the bookings __init__.py file, add the following:
 ```
 from flask import Flask
 
@@ -112,9 +113,9 @@ def create_app(config_name):
     return app 
 ```
 
-This script defines the create_app function that binds configurations and blueprints to app.
+This script defines the create_app function that binds configurations and blueprints to the app.
 
-Finally modify the application.py with following code:
+Finally, modify the application.py with following code:
 ```
 #/usr/bin/python
 
@@ -127,8 +128,12 @@ if __name__ == '__main__':
     app.run()
 ```  
 The script fetches create_app function from bookings module and then passes environment variable or defaults to 'dev'.
-Note: at this stage no db model is being created - we will come back to it. 
+Note: at this stage, no DB model is being created - we will come back to it. 
 
 When you run your application.py you should see 'hello' string upon HTTP GET request.
 
-Simples.
+## 3. Serving template
+
+TODO
+
+## 4. Adding pages and more routes
