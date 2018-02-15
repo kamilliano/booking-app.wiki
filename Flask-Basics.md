@@ -139,7 +139,7 @@ Create a templates folder in bookings directory.
 Add 'index_test.html' with following contents:
 
 ```
-<DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
     <head>
