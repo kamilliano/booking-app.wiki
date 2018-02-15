@@ -43,7 +43,7 @@ booking-app
         │   views.py
 
 ```
-The main module will contain all the routes to the pages that will require authorisation. In the main __init__.py file inserts the below code. Blueprint is kind of application extension that can be registered at configuration. When the project grows it nice to have more granularity.
+The main module will contain all the routes to the pages that will require authorisation. In the main \_\_init\_\_.py file inserts the below code. Blueprint is kind of application extension that can be registered at configuration. When the project grows more granularity means that you don't end up with gigantic files (also separation of concerns).
 
 ```
 from flask import Blueprint
