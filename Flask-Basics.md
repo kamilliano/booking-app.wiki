@@ -132,11 +132,45 @@ Note: at this stage, no DB model is being created - we will come back to it.
 
 When you run your application.py you should see 'hello' string upon HTTP GET request.
 
-## 3. Serving template
+## 3. Serving as a template
 
-TODO
+Create a templates folder in bookings directory. 
 
-## 4. Adding pages and more routes
+Add 'index_test.html' with following contents:
+
+```
+<DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="utf-8"/>
+        <meta content="initial-scale=1, width=device-width" name="viewport"/>
+        <title>Booking App</title>
+
+    </head>
+
+    <body>
+            <!-- 
+                TODO: add navigation 
+            -->
+
+        <main>
+            <h2>Hello from Booking App</h2>
+        </main>  
+    </body>
+</html>
+```
+In the main 'views.py' import render_template and update index definition to the following:
+
+`from flask import render_template`
+
+```def index():
+       return render_template("index_test.html")```
+
+
+
+## 4. Adding pages, javascript/CSS files and more routes
 
 TODO
 
