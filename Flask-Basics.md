@@ -165,12 +165,16 @@ In the main 'views.py' import render_template and update index definition to the
 
 `from flask import render_template`
 
-```def index():
-       return render_template("index_test.html")```
+```
+def index():
+    return render_template("index_test.html")
+```
 
+Run the app. You should see now HTML being rendered.
 
+At this stage all I can say this is your basic set up that renders basic static content from a template.
 
-## 4. Adding pages, javascript/CSS files and more routes
+## 4. Adding other pages, javascript/CSS files and more routes
 
 TODO
 
@@ -178,6 +182,6 @@ TODO
 
 TODO
 
-## 6. Adding authorization 
+## 6. Adding authorization to selected pages
 
 TODO
