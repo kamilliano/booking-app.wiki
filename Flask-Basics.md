@@ -141,3 +141,9 @@ TODO
 TODO
 
 ## 5. Connecting MS-SQL 
+
+TODO
+
+## 6. Adding authorization 
+
+TODO
