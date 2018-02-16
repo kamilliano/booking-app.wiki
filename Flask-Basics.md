@@ -53,7 +53,7 @@ main = Blueprint('main', __name__)
 
 from . import views
 ```
-In main view.py file copy the following:
+copy the following to the main view.py file:
 
 ```
 from . import main
@@ -258,8 +258,70 @@ from . import main
 def index():
     return render_template("index.html")
 ```
-Run your application and you should see the contents of index rendered in your browser.
+Run your application and you should see the contents of index rendered in your browser. __tip__ While browsing, press F12 to spot any errors.
 
+Now, let's add navigation in header.html. Add the following code:
+
+```
+<div class="container">
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button aria-expanded="false" class="navbar-toggle collapsed" data-target="#navbar" data-toggle="collapse" type="button">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="{{ url_for('main.index') }}">Acme Booking</span></a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+                 {% if session.user_id %}
+                    <ul class="nav navbar-nav">
+                        <li><a href="#">Book an Event</a></li>
+                        <li><a href="#">History</a></li>
+                        <li><a href="#">My Messages</a></li>
+                        
+                    </ul>
+                    <ul class="nav navbar-nav navbar-right">
+                            <li><a href="#">Submit an Issue</a></li>
+                        <li><a href="#">Log Out</a></li>
+                    </ul>
+                {% else %}
+                    <ul class="nav navbar-nav navbar-right">
+                        <li><a href="#">Submit an Issue</a></li>
+                    </ul>
+                {% endif %} 
+            </div>
+        </div>
+    </nav>
+    {% if get_flashed_messages() %}
+        <header>
+            <div class="alert alert-info" role="alert">
+                {{ get_flashed_messages() | join(" ") }}
+            </div>
+        </header>
+    {% endif %}
+</div>
+```
+Explanation: This is fairly simple navigation Bootstrap menu that you can get from w3school. Extra bits are 
+1. `{{ url_for('main.index') }}` - note that in this case we telling the url_for look for our index function in main module.
+2. `{% if session.user_id %}` - if else blocks to display appropriate navigation depending if user_id is defined - we will come back to this later when we implement logic for the routes and add authentification and user authorisation to certain routes.
+
+To fake user_id and to test our layout we can import session from flask and set it in the index route as follows:
+
+```
+from flask import render_template, session, url_for, flash
+from . import main
+
+
+@main.route("/")
+def index():
+    session['user_id'] = 1
+    return render_template("index.html")
+```  
+
+Run the application and note if you have no errors, comment out session['user_id'] line above and test.
 
 CHECKPOINT. You should have following file structure:
 
@@ -287,7 +349,10 @@ booking-app
             | index.html
             | layout.html
             | head.html
+            | header.html
 ```
+
+Run your app to see if everything is running okay. 
 
 ## 5. Connecting MS-SQL 
 
