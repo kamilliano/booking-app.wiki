@@ -61,14 +61,13 @@ from . import main
 def index():
     return "Hello"
 ``` 
-This is the same route mapping as in (1). Note main is the decorator.
+This is the same route mapping as in step (1). Note the main obj is the decorator now.
 
 Now we are adding config.py with app-runtime configurations:
 ```
 import os
 
 basedir = os.path.abspath(os.path.dirname(__file__))
-
 
 class Config:
     SECRET_KEY = "\x94'#\xe8\xdc\xd1I\x8f\x0b+\x053\xd2=Ef\xf4d\xbd&\xcb\xf11\xac"
@@ -95,6 +94,7 @@ config_by_name = dict(
     prod = ProdConfig
 )
 ```
+Explanation: at this stage, we are not using sql so connection strings are commented out. Debug tells Werkzeug used by Flask to log debugging information during application runtime for dev environment.
 
 In the bookings __init__.py file, add the following:
 ```
@@ -174,18 +174,15 @@ Run the app. You should see now HTML being rendered.
 
 At this stage all I can say this is your basic set up that renders basic static content from a template.
 
-## 4. Adding more markup, javascript/CSS files and more routes
+## 4. Adding more markup, javascript/CSS files
 
-Create a new index.html file and copy contents from index_test.html.
+In bookings directory, create `static` folder with `css` and `js` subfolders for your CSS/JS assets. Add blank `custom.css` and `custom.js` files in these subfolders.
 
-Extract head tag into a new head.html file in layouts folder.
+Create a new layout.html file and copy contents from index_test.html.
+
+Extract head tag into a head.html file in layouts folder.
 
 Fill the contents of the head tags with the following code and save.
-
-I added bootstrap CSS/JS from CDNs but if are working offline you might have to download them.
-
-Create `static` folder with `css` and `js` subfolders for your CSS/JS assets. 
-
 
 ```
 <head>
@@ -196,7 +193,7 @@ Create `static` folder with `css` and `js` subfolders for your CSS/JS assets.
     <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet"/>
     
     <!-- custom css -->
-    <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet"/>
+    <link href="{{ url_for('static', filename='css/custom.css') }}" rel="stylesheet"/>
 
     <script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
@@ -206,10 +203,89 @@ Create `static` folder with `css` and `js` subfolders for your CSS/JS assets.
     <link rel="stylesheet" type="text/css" href="//cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
     
     <!-- custom js-->
-    <script type="text/javascript" href="{{ url_for('static', 'custom.js') }}"></script>
+    <script type="text/javascript" href="{{ url_for('static', filename='js/custom.js') }}"></script>
     
     <title>Booking App: {% block title %}{% endblock %}</title>
 </head>
+```
+Explanation: I added bootstrap,jquery datatables CSS/JS from CDNs but if are working offline you might have to download them and place them in static folder. The url_for is a function that will be imported from flask module. It searches for contents of the static folder for custom.* files. 
+
+Modify your layouts.html to:
+
+```
+<!DOCTYPE html>
+<html lang="en">
+
+   {% include 'head.html' %}
+
+    <body>
+            <!-- 
+                TODO: add navigation 
+            -->
+
+        <main>
+            {% block main %}{% endblock %}
+        </main>  
+    </body>
+</html>
+```
+The `{% %}` tags will tell Jinja2 engine to render the content upon request.
+
+Now create an index.html file with following content:
+
+```
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block main %}
+<h2>Hello From Booking App</h2>
+{% endblock main %}
+```
+Explanation: this page uses layout.html as its base. 
+The block contents in the layout with the filled with content from index upon request. 
+
+The last step is to add url_for to the list of flask imports. Views in main folder should appear as:
+
+```
+from flask import render_template, url_for
+from . import main
+
+@main.route("/")
+def index():
+    return render_template("index.html")
+```
+Run your application and you should see the contents of index rendered in your browser.
+
+
+CHECKPOINT. You should have following file structure:
+
+```
+booking-app
+│   application.py 
+│      
+└───bookings
+    │   __init__.py
+    │   config.py
+    │
+    └───main
+    |   │   __init__.py
+    |   │   views.py
+    |
+    |__static
+    |   |
+    |   |___js 
+    |   |   |  custom.js
+    |   |   
+    |   |___css
+    |       |  custom.css
+    |
+    |__layouts
+            | index.html
+            | layout.html
+            | head.html
 ```
 
 ## 5. Connecting MS-SQL 
