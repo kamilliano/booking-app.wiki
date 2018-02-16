@@ -1,6 +1,7 @@
 ## 1. Flask basics - creating/running app
 Environment I work on: Python 3.6.2
 
+In your virtualenv:
 Prerequisites:
 `pip install flask`
 
