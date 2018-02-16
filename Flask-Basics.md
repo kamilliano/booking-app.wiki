@@ -174,9 +174,43 @@ Run the app. You should see now HTML being rendered.
 
 At this stage all I can say this is your basic set up that renders basic static content from a template.
 
-## 4. Adding other pages, javascript/CSS files and more routes
+## 4. Adding more markup, javascript/CSS files and more routes
 
-TODO
+Create a new index.html file and copy contents from index_test.html.
+
+Extract head tag into a new head.html file in layouts folder.
+
+Fill the contents of the head tags with the following code and save.
+
+I added bootstrap CSS/JS from CDNs but if are working offline you might have to download them.
+
+Create `static` folder with `css` and `js` subfolders for your CSS/JS assets. 
+
+
+```
+<head>
+    <meta charset="utf-8"/>
+    <meta content="initial-scale=1, width=device-width" name="viewport"/>
+
+    <!-- documentation at http://getbootstrap.com/, alternative themes at https://www.bootstrapcdn.com/bootswatch/ -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet"/>
+    
+    <!-- custom css -->
+    <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet"/>
+
+    <script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    
+    <!-- datatables -->
+    <script type="text/javascript" charset="utf8" src="//cdn.datatables.net/1.10.16/js/jquery.dataTables.js"></script>
+    <link rel="stylesheet" type="text/css" href="//cdn.datatables.net/1.10.16/css/jquery.dataTables.css">
+    
+    <!-- custom js-->
+    <script type="text/javascript" href="{{ url_for('static', 'custom.js') }}"></script>
+    
+    <title>Booking App: {% block title %}{% endblock %}</title>
+</head>
+```
 
 ## 5. Connecting MS-SQL 
 
