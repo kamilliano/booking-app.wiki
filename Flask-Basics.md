@@ -7,7 +7,7 @@ Prerequisites:
 
 Create a new application.py file with following code: 
 
-```
+```python
 #/usr/bin/python
 from flask import Flask
 
@@ -46,7 +46,7 @@ booking-app
 ```
 The main module will contain all the routes to the pages that will require content authorisation. In the main \_\_init\_\_.py file inserts the below code. Blueprint is kind of application extension that can be registered at configuration. When the project grows more, granularity means that you don't end up with gigantic files (also the separation of concerns).
 
-```
+```python
 from flask import Blueprint
 
 main = Blueprint('main', __name__)
@@ -55,7 +55,7 @@ from . import views
 ```
 copy the following to the main view.py file:
 
-```
+```python
 from . import main
 
 @main.route("/")
@@ -65,7 +65,7 @@ def index():
 This is the same route mapping as in step (1). Note the main obj is the decorator now.
 
 Now we are adding config.py with app-runtime configurations:
-```
+```python
 import os
 
 basedir = os.path.abspath(os.path.dirname(__file__))
@@ -101,7 +101,8 @@ config_by_name = dict(
 Explanation: Configuration for different types of application instance. At this stage, we are not using sql, so connection strings are commented out. Debug tells Werkzeug used by Flask to log debugging information during application runtime in dev environment.
 
 In the bookings __init__.py file, add the following:
-```
+
+```python
 from flask import Flask
 
 from .config import config_by_name
@@ -120,7 +121,8 @@ def create_app(config_name):
 This script defines the create_app function that binds configurations and blueprints to the app.
 
 Finally, modify the application.py with following code:
-```
+
+```python
 #/usr/bin/python
 
 from Bookings import create_app
@@ -130,7 +132,8 @@ app = create_app(os.getenv('BOOKINGS_ENV') or 'dev')
 
 if __name__ == '__main__':
     app.run()
-```  
+``` 
+ 
 The script fetches create_app function from bookings module and then passes environment variable or defaults to 'dev'.
 Note: at this stage, no DB model is being created - we will come back to it. 
 
@@ -142,7 +145,7 @@ Create a templates folder in bookings directory.
 
 Add 'index_test.html' with following contents:
 
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -169,7 +172,7 @@ In the main 'views.py' import render_template and update index definition to the
 
 `from flask import render_template`
 
-```
+```python
 def index():
     return render_template("index_test.html")
 ```
@@ -188,7 +191,7 @@ Extract head tag into a head.html file in layouts folder.
 
 Fill the contents of the head tags with the following code and save.
 
-```
+```html
 <head>
     <meta charset="utf-8"/>
     <meta content="initial-scale=1, width=device-width" name="viewport"/>
@@ -212,11 +215,12 @@ Fill the contents of the head tags with the following code and save.
     <title>Booking App: {% block title %}{% endblock %}</title>
 </head>
 ```
+
 Explanation: I added bootstrap,jquery datatables CSS/JS from CDNs but if are working offline you might have to download them and place them in static folder. The url_for is a function that will be imported from flask module. It searches for contents of the static folder for custom.* files. 
 
 Modify your layouts.html to:
 
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -237,7 +241,7 @@ The `{% %}` tags will tell Jinja2 engine to render the content upon request.
 
 Now create an index.html file with following content:
 
-```
+```html
 {% extends "layout.html" %}
 
 {% block title %}
@@ -253,7 +257,7 @@ The block contents in the layout with the filled with content from index upon re
 
 The last step is to add url_for to the list of flask imports. Views in main folder should appear as:
 
-```
+```python
 from flask import render_template, url_for
 from . import main
 
@@ -265,7 +269,7 @@ Run your application and you should see the contents of index rendered in your b
 
 Now, let's add navigation in header.html. Add the following code:
 
-```
+```html
 <div class="container">
     <nav class="navbar navbar-default">
         <div class="container-fluid">
@@ -313,7 +317,7 @@ Explanation: This is fairly simple navigation Bootstrap menu that you can get fr
 
 To fake user_id and to test our layout we can import session from flask and set it in the index route as follows:
 
-```
+```python
 from flask import render_template, session, url_for, flash
 from . import main
 
@@ -357,10 +361,50 @@ booking-app
 
 Run your app to see if everything is running okay. 
 
-## 5. Connecting MS-SQL 
+## 5. Add logging/registration form objects and pages
+
+Install Flask-WTF extension in your virtualenv
+
+`pip install Flask-WTF`
+
+Create a folder `auth` in `Bookings` module and create a file `forms.py`. Insert the contents:
+
+```Python
+from flask_wtf import FlaskForm
+from wtforms.fields import StringField, PasswordField, BooleanField, SubmitField
+
+from wtforms.validators import DataRequired, Length, Email, Regexp, EqualTo
+
+class LoginForm(FlaskForm):
+    username = StringField("Your Username: ", validators=[DataRequired()])
+    password = PasswordField("Password", validators=[DataRequired()])
+    remember_me = BooleanField('Stay logged in') #sets a cookie
+    submit = SubmitField('Log me in')  
+
+class SignupForm(FlaskForm):
+    username = StringField('Username',
+                            validators=[
+                                DataRequired(), Length(4, 80),
+                                Regexp('^[A-Za-z0-9_]{3,}$',
+                                    message="Usernames consist of numbers, letters, "
+                                    "and underscores.")])
+    
+    password = PasswordField('Password',
+                            validators=[DataRequired(),
+                            EqualTo('password2', message='Passwords must match.')])
+    
+    password2 = PasswordField('Confirm password', validators=[DataRequired()])
+    
+    email = StringField('Email', 
+                        validators=[DataRequired(), Length(1, 120), Email()])
+    
+    #TODO query database to validate if username OR email if already there
+```
+
+## 6. Connecting MS-SQL 
 
 TODO
 
-## 6. Adding authorization to selected pages
+## 7. Adding authorization to selected pages
 
 TODO
