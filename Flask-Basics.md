@@ -44,7 +44,7 @@ booking-app
         │   views.py
 
 ```
-The main module will contain all the routes to the pages that will require authorisation. In the main \_\_init\_\_.py file inserts the below code. Blueprint is kind of application extension that can be registered at configuration. When the project grows more granularity means that you don't end up with gigantic files (also separation of concerns).
+The main module will contain all the routes to the pages that will require content authorisation. In the main \_\_init\_\_.py file inserts the below code. Blueprint is kind of application extension that can be registered at configuration. When the project grows more, granularity means that you don't end up with gigantic files (also the separation of concerns).
 
 ```
 from flask import Blueprint
@@ -71,6 +71,9 @@ import os
 basedir = os.path.abspath(os.path.dirname(__file__))
 
 class Config:
+    #secret key for session signing, use following to generate new 
+    # >>> import os
+    # >>> os.urandom(24)
     SECRET_KEY = "\x94'#\xe8\xdc\xd1I\x8f\x0b+\x053\xd2=Ef\xf4d\xbd&\xcb\xf11\xac"
     DEBUG = False
 
@@ -95,7 +98,7 @@ config_by_name = dict(
     prod = ProdConfig
 )
 ```
-Explanation: at this stage, we are not using sql so connection strings are commented out. Debug tells Werkzeug used by Flask to log debugging information during application runtime for dev environment.
+Explanation: Configuration for different types of application instance. At this stage, we are not using sql, so connection strings are commented out. Debug tells Werkzeug used by Flask to log debugging information during application runtime in dev environment.
 
 In the bookings __init__.py file, add the following:
 ```
